@@ -1,0 +1,6 @@
+{
+  "name": "Zaika Indian Kitchen",
+  "description": "Authentic Indian cuisine at 4 Bush Hill Parade, London N9 9JS. Our new website and online ordering are coming soon — explore our full menu, evening tiffin specials, and delivery details.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
