@@ -16,7 +16,7 @@ export function VisitFooter() {
   };
 
   return (
-    <footer id="visit" className="border-t border-[#D6B254]/15 bg-[#05180D]">
+    <footer id="visit" className="border-t border-[#D6B254]/15 bg-[#012302]">
       <div className="max-w-6xl mx-auto px-6 py-16 md:py-20">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-[#D6B254]/15">
           {/* Address */}

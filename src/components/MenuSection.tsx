@@ -89,7 +89,7 @@ export function MenuSection() {
           </div>
 
           <div
-            className="inline-flex items-center p-1 bg-[#0A2917] border border-[#D6B254]/20 rounded-md self-start md:self-auto"
+            className="inline-flex items-center p-1 bg-[#042E05] border border-[#D6B254]/20 rounded-md self-start md:self-auto"
             role="tablist"
             aria-label="Menu view options"
           >
@@ -100,7 +100,7 @@ export function MenuSection() {
               onClick={() => setViewMode('interactive')}
               className={`px-4 py-2 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6B254] ${
                 viewMode === 'interactive'
-                  ? 'bg-[#D6B254] text-[#061E10]'
+                  ? 'bg-[#D6B254] text-[#012302]'
                   : 'text-[#C2C9BE] hover:text-[#F3EFE6]'
               }`}
             >
@@ -113,7 +113,7 @@ export function MenuSection() {
               onClick={() => setViewMode('flyers')}
               className={`px-4 py-2 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6B254] ${
                 viewMode === 'flyers'
-                  ? 'bg-[#D6B254] text-[#061E10]'
+                  ? 'bg-[#D6B254] text-[#012302]'
                   : 'text-[#C2C9BE] hover:text-[#F3EFE6]'
               }`}
             >
@@ -137,7 +137,7 @@ export function MenuSection() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search dishes, spices, or ingredients..."
                   aria-label="Search menu dishes"
-                  className="w-full pl-10 pr-10 py-2.5 text-sm bg-[#0A2917] text-[#F3EFE6] placeholder-[#94A190] border border-[#D6B254]/20 rounded-md focus:outline-none focus:border-[#D6B254] transition-colors"
+                  className="w-full pl-10 pr-10 py-2.5 text-sm bg-[#042E05] text-[#F3EFE6] placeholder-[#94A190] border border-[#D6B254]/20 rounded-md focus:outline-none focus:border-[#D6B254] transition-colors"
                 />
                 {searchQuery && (
                   <button
@@ -163,8 +163,8 @@ export function MenuSection() {
                       aria-pressed={active}
                       className={`px-3.5 py-2 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6B254] ${
                         active
-                          ? 'bg-[#D6B254] text-[#061E10] border-[#D6B254]'
-                          : 'bg-[#0A2917] text-[#C2C9BE] border-[#D6B254]/20 hover:border-[#D6B254]/50 hover:text-[#F3EFE6]'
+                          ? 'bg-[#D6B254] text-[#012302] border-[#D6B254]'
+                          : 'bg-[#042E05] text-[#C2C9BE] border-[#D6B254]/20 hover:border-[#D6B254]/50 hover:text-[#F3EFE6]'
                       }`}
                     >
                       {DIETARY_LABELS[code]} ({code})
@@ -185,8 +185,8 @@ export function MenuSection() {
                 onClick={() => setSelectedCategory('all')}
                 className={`px-4 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6B254] ${
                   selectedCategory === 'all'
-                    ? 'bg-[#D6B254] text-[#061E10]'
-                    : 'bg-[#0A2917] text-[#C2C9BE] hover:text-[#F3EFE6]'
+                    ? 'bg-[#D6B254] text-[#012302]'
+                    : 'bg-[#042E05] text-[#C2C9BE] hover:text-[#F3EFE6]'
                 }`}
               >
                 All Categories
@@ -198,8 +198,8 @@ export function MenuSection() {
                   onClick={() => setSelectedCategory(category.id)}
                   className={`px-4 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6B254] ${
                     selectedCategory === category.id
-                      ? 'bg-[#D6B254] text-[#061E10]'
-                      : 'bg-[#0A2917] text-[#C2C9BE] hover:text-[#F3EFE6]'
+                      ? 'bg-[#D6B254] text-[#012302]'
+                      : 'bg-[#042E05] text-[#C2C9BE] hover:text-[#F3EFE6]'
                   }`}
                 >
                   {category.title}
@@ -229,7 +229,7 @@ export function MenuSection() {
 
             {/* Menu Categories */}
             {filteredCategories.length === 0 ? (
-              <div className="bg-[#0A2917] border border-[#D6B254]/20 rounded-md p-10 text-center">
+              <div className="bg-[#042E05] border border-[#D6B254]/20 rounded-md p-10 text-center">
                 <p className="font-display text-2xl text-[#F3EFE6] mb-2">
                   No matching dishes found
                 </p>
@@ -239,7 +239,7 @@ export function MenuSection() {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="px-5 py-2.5 text-xs font-medium bg-[#D6B254] text-[#061E10] rounded-md hover:bg-[#E3C572] transition-colors whitespace-nowrap shrink-0"
+                  className="px-5 py-2.5 text-xs font-medium bg-[#D6B254] text-[#012302] rounded-md hover:bg-[#E3C572] transition-colors whitespace-nowrap shrink-0"
                 >
                   Reset Filters
                 </button>
@@ -259,7 +259,7 @@ export function MenuSection() {
 
                     {/* Special Protein Pricing Box for Zaika Specialities */}
                     {category.id === 'zaika-specialities' && (
-                      <div className="mb-8 p-5 md:p-6 bg-[#0A2917] border border-[#D6B254]/20 rounded-md">
+                      <div className="mb-8 p-5 md:p-6 bg-[#042E05] border border-[#D6B254]/20 rounded-md">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                           <span className="text-xs font-medium text-[#D6B254]">
                             All Zaika Specialities Available With
@@ -365,10 +365,10 @@ export function MenuSection() {
               ].map((flyer) => (
                 <div
                   key={flyer.key}
-                  className="bg-[#0A2917] border border-[#D6B254]/20 rounded-md overflow-hidden"
+                  className="bg-[#042E05] border border-[#D6B254]/20 rounded-md overflow-hidden"
                 >
                   {failedImages[flyer.key] ? (
-                    <div className="aspect-[4/3] flex flex-col items-center justify-center p-8 text-center bg-[#082213]">
+                    <div className="aspect-[4/3] flex flex-col items-center justify-center p-8 text-center bg-[#022803]">
                       <span className="font-display text-2xl text-[#D6B254] mb-2">
                         Zaika Menu Sheet
                       </span>
@@ -388,7 +388,7 @@ export function MenuSection() {
                         onError={() => markImageFailed(flyer.key)}
                         className="w-full h-auto object-cover"
                       />
-                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#061E10]/90 text-[#F3EFE6] border border-[#D6B254]/30 rounded-md group-hover:border-[#D6B254] transition-colors">
+                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#012302]/90 text-[#F3EFE6] border border-[#D6B254]/30 rounded-md group-hover:border-[#D6B254] transition-colors">
                         <Maximize2 className="w-3.5 h-3.5 text-[#D6B254]" aria-hidden="true" />
                         <span>Enlarge</span>
                       </span>
@@ -423,7 +423,7 @@ export function MenuSection() {
           onClick={() => setLightboxImage(null)}
         >
           <div
-            className="relative max-w-6xl w-full max-h-[90vh] flex flex-col bg-[#061E10] border border-[#D6B254]/30 rounded-md overflow-hidden"
+            className="relative max-w-6xl w-full max-h-[90vh] flex flex-col bg-[#012302] border border-[#D6B254]/30 rounded-md overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4 px-5 py-3 border-b border-[#D6B254]/20">

@@ -20,8 +20,8 @@ export interface MenuCategory {
 export const RESTAURANT_INFO = {
   name: 'Zaika Indian Kitchen',
   shortName: 'Zaika',
-  phone: '020 8360 4144',
-  phoneHref: 'tel:02083604144',
+  phone: '020 8014 3674',
+  phoneHref: 'tel:02080143674',
   address: '4 Bush Hill Parade, Church Street, London, N9 9JS',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=4+Bush+Hill+Parade+Church+Street+London+N9+9JS',
@@ -31,11 +31,11 @@ export const RESTAURANT_INFO = {
   ],
   delivery: 'Free delivery within a 3 mile radius with a minimum order of £20',
   serviceMode: 'Collection & Home Delivery',
-  onlineOffer: '20% Off on All Online Orders',
+  onlineOffer: '20% Off on Online Orders Over £25',
   allergyNotice:
     'Some of our dishes contain nuts or dairy products. Please inform us of any allergies when ordering.',
   assets: {
-    logo: '/assets/aistudio/WhatsApp_Image_2026-12-16_at_5.06.25_PM_24c1a080.jpeg',
+    logo: '/assets/aistudio/removed_logo_background__64d9db2c.png',
     menuPage1: '/assets/aistudio/WhatsApp_Image_2026-12-15_at_6.39.ddd20_PM_828333c9.jpeg',
     menuPage2: '/assets/aistudio/WhatsApp_Image_2026-12-15_at_6.39.20_PM_7da89c2e.jpeg',
   },

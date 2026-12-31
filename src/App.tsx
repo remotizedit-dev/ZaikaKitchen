@@ -9,9 +9,9 @@ export function App() {
   const [logoFailed, setLogoFailed] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#061E10] text-[#F3EFE6] flex flex-col">
+    <div className="min-h-screen bg-[#012302] text-[#F3EFE6] flex flex-col">
       {/* Top Bar — 3-zone contract */}
-      <header className="sticky top-0 z-40 bg-[#061E10]/95 backdrop-blur-sm border-b border-[#D6B254]/15">
+      <header className="sticky top-0 z-40 bg-[#012302]/95 backdrop-blur-sm border-b border-[#D6B254]/15">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
           <a
             href="#overview"
@@ -53,7 +53,7 @@ export function App() {
           <div className="flex items-center shrink-0">
             <a
               href="#notify"
-              className="px-4 py-2 text-xs font-medium bg-[#D6B254] text-[#061E10] rounded-md hover:bg-[#E3C572] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6B254]"
+              className="px-4 py-2 text-xs font-medium bg-[#D6B254] text-[#012302] rounded-md hover:bg-[#E3C572] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6B254]"
             >
               Get Notified
             </a>
@@ -83,14 +83,14 @@ export function App() {
 
                 <p className="text-base md:text-lg text-[#C2C9BE] leading-relaxed max-w-xl mb-8">
                   Zaika Indian Kitchen is preparing to launch online ordering—featuring 20% off
-                  all online orders. Browse our full kitchen menu, weekday tiffin specials, and
-                  delivery details below while we get ready.
+                  on online orders over £25. Browse our full kitchen menu, weekday tiffin specials,
+                  and delivery details below while we get ready.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-5">
                   <a
                     href="#menu"
-                    className="px-6 py-3 text-sm font-medium bg-[#D6B254] text-[#061E10] rounded-md hover:bg-[#E3C572] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6B254]"
+                    className="px-6 py-3 text-sm font-medium bg-[#D6B254] text-[#012302] rounded-md hover:bg-[#E3C572] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6B254]"
                   >
                     Explore the Menu
                   </a>
@@ -106,7 +106,7 @@ export function App() {
 
               {/* Right Logo Showcase */}
               <div className="lg:col-span-6 flex">
-                <div className="w-full bg-[#072413] border border-[#D6B254]/25 rounded-md overflow-hidden flex items-center justify-center p-4 md:p-6">
+                <div className="w-full bg-[#012302] rounded-md overflow-hidden flex items-center justify-center p-4 md:p-6">
                   {logoFailed ? (
                     <div className="py-16 px-8 text-center">
                       <p className="font-display text-5xl font-semibold text-[#D6B254] mb-2">
@@ -165,7 +165,7 @@ export function App() {
                 >
                   {RESTAURANT_INFO.phone}
                 </a>
-                <p className="text-sm text-[#C2C9BE]">20% off online orders soon</p>
+                <p className="text-sm text-[#C2C9BE]">20% off online orders over £25 soon</p>
               </div>
             </div>
           </div>

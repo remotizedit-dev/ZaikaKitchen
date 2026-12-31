@@ -54,7 +54,7 @@ export function TiffinAndOffer() {
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
           {/* Tiffin with Rice & Naan */}
-          <div className="bg-[#0A2917] border border-[#D6B254]/25 rounded-md p-8 md:p-10 flex flex-col justify-between">
+          <div className="bg-[#042E05] border border-[#D6B254]/25 rounded-md p-8 md:p-10 flex flex-col justify-between">
             <div>
               <p className="text-sm font-medium text-[#D6B254] mb-2">
                 Weekday Evening Special
@@ -64,7 +64,7 @@ export function TiffinAndOffer() {
               </h2>
               <p className="text-sm text-[#C2C9BE] mb-6">{TIFFIN_DETAILS.availability}</p>
 
-              <div className="py-4 px-5 bg-[#061E10] border border-[#D6B254]/15 rounded-md mb-8">
+              <div className="py-4 px-5 bg-[#012302] border border-[#D6B254]/15 rounded-md mb-8">
                 <p className="text-xs font-medium text-[#D6B254] mb-1.5">
                   Choose Your Sauce
                 </p>
@@ -94,7 +94,7 @@ export function TiffinAndOffer() {
           {/* 20% Off Online Orders Coming Soon + Launch Notification */}
           <div
             id="notify"
-            className="bg-[#0A2917] border border-[#D6B254]/25 rounded-md p-8 md:p-10 flex flex-col justify-between"
+            className="bg-[#042E05] border border-[#D6B254]/25 rounded-md p-8 md:p-10 flex flex-col justify-between"
           >
             <div>
               <p className="text-sm font-medium text-[#D6B254] mb-2">
@@ -104,7 +104,7 @@ export function TiffinAndOffer() {
                 className="font-display text-3xl md:text-4xl font-semibold text-[#F3EFE6] mb-3"
                 style={{ textWrap: 'balance' }}
               >
-                20% Off on All Online Orders — Coming Soon
+                20% Off on Online Orders Over £25 — Coming Soon
               </h2>
               <p className="text-sm text-[#C2C9BE] leading-relaxed mb-8">
                 Our dedicated online ordering website is currently in final preparation. Leave
@@ -113,7 +113,7 @@ export function TiffinAndOffer() {
               </p>
 
               {savedEmail ? (
-                <div className="p-5 bg-[#061E10] border border-[#D6B254]/30 rounded-md">
+                <div className="p-5 bg-[#012302] border border-[#D6B254]/30 rounded-md">
                   <div className="flex items-start gap-3">
                     <Check
                       className="w-5 h-5 text-[#D6B254] shrink-0 mt-0.5"
@@ -153,11 +153,11 @@ export function TiffinAndOffer() {
                       }}
                       placeholder="you@example.com"
                       aria-invalid={Boolean(errorMessage)}
-                      className="flex-1 px-4 py-2.5 text-sm bg-[#061E10] text-[#F3EFE6] placeholder-[#94A190] border border-[#D6B254]/25 rounded-md focus:outline-none focus:border-[#D6B254] transition-colors"
+                      className="flex-1 px-4 py-2.5 text-sm bg-[#012302] text-[#F3EFE6] placeholder-[#94A190] border border-[#D6B254]/25 rounded-md focus:outline-none focus:border-[#D6B254] transition-colors"
                     />
                     <button
                       type="submit"
-                      className="px-6 py-2.5 text-sm font-medium bg-[#D6B254] text-[#061E10] rounded-md hover:bg-[#E3C572] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6B254]"
+                      className="px-6 py-2.5 text-sm font-medium bg-[#D6B254] text-[#012302] rounded-md hover:bg-[#E3C572] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6B254]"
                     >
                       Notify Me
                     </button>
