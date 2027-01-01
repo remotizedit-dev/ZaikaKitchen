@@ -69,22 +69,33 @@ export function App() {
               {/* Left Copy */}
               <div className="lg:col-span-6 flex flex-col justify-center">
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-[#D6B254] mb-4">
-                  <span>Coming Soon</span>
+                  <span>Come and celebrate with us!</span>
                   <span aria-hidden="true">·</span>
                   <span className="text-[#C2C9BE]">4 Bush Hill Parade, London N9 9JS</span>
                 </div>
 
                 <h1
-                  className="font-display text-[clamp(2.35rem,4.3vw,3.85rem)] leading-[1.08] font-semibold text-[#F3EFE6] tracking-tight mb-5"
+                  className="font-display text-[clamp(2.5rem,4.5vw,4rem)] leading-[1.06] font-semibold text-[#F3EFE6] tracking-tight mb-5"
                   style={{ textWrap: 'balance' }}
                 >
-                  Our New Website Is Coming Soon
+                  We&rsquo;re Opening!
                 </h1>
 
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-4 mb-6 border-y border-[#D6B254]/25">
+                  <span className="font-display text-2xl md:text-3xl font-semibold text-[#D6B254]">
+                    Wednesday 13th January
+                  </span>
+                  <span className="text-[#D6B254]/60" aria-hidden="true">
+                    ·
+                  </span>
+                  <span className="font-display text-2xl md:text-3xl font-semibold text-[#F3EFE6] tabular-nums">
+                    5:00 PM
+                  </span>
+                </div>
+
                 <p className="text-base md:text-lg text-[#C2C9BE] leading-relaxed max-w-xl mb-8">
-                  Zaika Indian Kitchen is preparing to launch online ordering—featuring 20% off
-                  on online orders over £25. Browse our full kitchen menu, weekday tiffin specials,
-                  and delivery details below while we get ready.
+                  We&rsquo;re looking forward to welcoming you and serving you delicious food.
+                  We can&rsquo;t wait to see you!
                 </p>
 
                 <div className="flex flex-wrap items-center gap-5">
