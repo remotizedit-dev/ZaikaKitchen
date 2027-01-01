@@ -104,7 +104,7 @@ export function TiffinAndOffer() {
                 className="font-display text-3xl md:text-4xl font-semibold text-[#F3EFE6] mb-3"
                 style={{ textWrap: 'balance' }}
               >
-                20% Off on Online Orders Over £25 — Coming Soon
+                30% Off on Online Orders Over £25 — Coming Soon
               </h2>
               <p className="text-sm text-[#C2C9BE] leading-relaxed mb-8">
                 Our dedicated online ordering website is currently in final preparation. Leave

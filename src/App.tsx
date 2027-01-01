@@ -176,7 +176,7 @@ export function App() {
                 >
                   {RESTAURANT_INFO.phone}
                 </a>
-                <p className="text-sm text-[#C2C9BE]">20% off online orders over £25 soon</p>
+                <p className="text-sm text-[#C2C9BE]">30% off online orders over £25</p>
               </div>
             </div>
           </div>

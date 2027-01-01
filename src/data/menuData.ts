@@ -38,7 +38,7 @@ export const RESTAURANT_INFO = {
   ],
   delivery: 'Free delivery within a 3 mile radius with a minimum order of £20',
   serviceMode: 'Collection & Home Delivery',
-  onlineOffer: '20% Off on Online Orders Over £25',
+  onlineOffer: '30% Off on Online Orders Over £25',
   allergyNotice:
     'Some of our dishes contain nuts or dairy products. Please inform us of any allergies when ordering.',
   assets: {
@@ -216,6 +216,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         dietary: ['gf'],
         price: '£14.95',
         description: 'Treat yourself with the entire platter of tandoori selection.',
+      },
+      {
+        id: 'tan-8',
+        name: 'Premium Tandoori Lamb Chops – 4 Pieces',
+        price: '£14.95',
+        description:
+          'Tender lamb chops, marinated in aromatic tandoori spices and grilled to perfection. Rich, authentic flavour in every bite.',
       },
     ],
   },
