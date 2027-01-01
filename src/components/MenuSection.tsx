@@ -1,34 +1,42 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Search, X, Maximize2 } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Download, ExternalLink, Search, X } from 'lucide-react';
 import {
   MENU_CATEGORIES,
   ZAIKA_SPECIALITY_PRICING,
+  OLD_FAVOURITES_PRICING,
   DIETARY_LABELS,
   RESTAURANT_INFO,
   type DietaryCode,
+  type MenuItem,
 } from '../data/menuData';
 import { SpiceIndicator } from './SpiceIndicator';
 
-type ViewMode = 'interactive' | 'flyers';
+type ViewMode = 'interactive' | 'pdf';
+
+function groupItemsBySubgroup(items: MenuItem[]): { title: string | null; items: MenuItem[] }[] {
+  const hasSubgroups = items.some((item) => Boolean(item.subgroup));
+  if (!hasSubgroups) {
+    return [{ title: null, items }];
+  }
+
+  const groups: { title: string | null; items: MenuItem[] }[] = [];
+  for (const item of items) {
+    const groupTitle = item.subgroup ?? null;
+    const existing = groups.find((g) => g.title === groupTitle);
+    if (existing) {
+      existing.items.push(item);
+    } else {
+      groups.push({ title: groupTitle, items: [item] });
+    }
+  }
+  return groups;
+}
 
 export function MenuSection() {
   const [viewMode, setViewMode] = useState<ViewMode>('interactive');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedDietary, setSelectedDietary] = useState<DietaryCode | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [lightboxImage, setLightboxImage] = useState<{ src: string; title: string } | null>(null);
-  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
-
-  useEffect(() => {
-    if (!lightboxImage) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setLightboxImage(null);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxImage]);
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
@@ -44,6 +52,7 @@ export function MenuSection() {
             !normalizedQuery ||
             item.name.toLowerCase().includes(normalizedQuery) ||
             (item.description && item.description.toLowerCase().includes(normalizedQuery)) ||
+            (item.subgroup && item.subgroup.toLowerCase().includes(normalizedQuery)) ||
             category.title.toLowerCase().includes(normalizedQuery);
           return matchesDietary && matchesSearch;
         });
@@ -65,10 +74,6 @@ export function MenuSection() {
     setSelectedCategory('all');
     setSelectedDietary(null);
     setSearchQuery('');
-  };
-
-  const markImageFailed = (key: string) => {
-    setFailedImages((prev) => ({ ...prev, [key]: true }));
   };
 
   return (
@@ -109,15 +114,15 @@ export function MenuSection() {
             <button
               type="button"
               role="tab"
-              aria-selected={viewMode === 'flyers'}
-              onClick={() => setViewMode('flyers')}
+              aria-selected={viewMode === 'pdf'}
+              onClick={() => setViewMode('pdf')}
               className={`px-4 py-2 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6B254] ${
-                viewMode === 'flyers'
+                viewMode === 'pdf'
                   ? 'bg-[#D6B254] text-[#012302]'
                   : 'text-[#C2C9BE] hover:text-[#F3EFE6]'
               }`}
             >
-              Printed Menu Flyers
+              PDF Takeaway Menu
             </button>
           </div>
         </div>
@@ -176,7 +181,7 @@ export function MenuSection() {
 
             {/* Category Tabs */}
             <div
-              className="flex items-center gap-2 overflow-x-auto pb-4 mb-10 border-b border-[#D6B254]/10"
+              className="flex flex-wrap items-center gap-2 pb-4 mb-10 border-b border-[#D6B254]/10"
               role="navigation"
               aria-label="Menu categories"
             >
@@ -246,210 +251,205 @@ export function MenuSection() {
               </div>
             ) : (
               <div className="space-y-16">
-                {filteredCategories.map((category) => (
-                  <div key={category.id}>
-                    <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 mb-6 border-b border-[#D6B254]/25">
-                      <h3 className="font-display text-2xl md:text-3xl font-semibold text-[#D6B254] tracking-wide">
-                        {category.title}
-                      </h3>
-                      {category.subtitle && (
-                        <p className="text-xs text-[#C2C9BE] max-w-xl">{category.subtitle}</p>
-                      )}
-                    </div>
+                {filteredCategories.map((category) => {
+                  const subgroups = groupItemsBySubgroup(category.items);
 
-                    {/* Special Protein Pricing Box for Zaika Specialities */}
-                    {category.id === 'zaika-specialities' && (
-                      <div className="mb-8 p-5 md:p-6 bg-[#042E05] border border-[#D6B254]/20 rounded-md">
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                          <span className="text-xs font-medium text-[#D6B254]">
-                            All Zaika Specialities Available With
-                          </span>
-                          <span className="text-xs text-[#C2C9BE]">
-                            All dishes are gluten free
-                          </span>
+                  return (
+                    <div key={category.id}>
+                      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 mb-6 border-b border-[#D6B254]/25">
+                        <h3 className="font-display text-2xl md:text-3xl font-semibold text-[#D6B254] tracking-wide">
+                          {category.title}
+                        </h3>
+                        {category.subtitle && (
+                          <p className="text-xs text-[#C2C9BE] max-w-xl">{category.subtitle}</p>
+                        )}
+                      </div>
+
+                      {/* Protein Pricing Box for Zaika Specialities */}
+                      {category.id === 'zaika-specialities' && (
+                        <div className="mb-8 p-5 md:p-6 bg-[#042E05] border border-[#D6B254]/20 rounded-md">
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <span className="text-xs font-medium text-[#D6B254]">
+                              All Zaika Specialities Available With
+                            </span>
+                            <span className="text-xs text-[#C2C9BE]">
+                              All dishes are gluten free
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            {ZAIKA_SPECIALITY_PRICING.map((tier) => (
+                              <div
+                                key={tier.label}
+                                className="flex items-baseline justify-between gap-3 border-b border-[#D6B254]/10 pb-2 lg:border-b-0 lg:pb-0"
+                              >
+                                <span className="text-sm text-[#F3EFE6]">{tier.label}</span>
+                                <span className="text-sm font-medium text-[#D6B254] tabular-nums whitespace-nowrap shrink-0">
+                                  {tier.price}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
                         </div>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-                          {ZAIKA_SPECIALITY_PRICING.map((tier) => (
-                            <div
-                              key={tier.label}
-                              className="flex items-baseline justify-between gap-2 border-b border-[#D6B254]/10 pb-2 lg:border-b-0 lg:pb-0"
-                            >
-                              <span className="text-sm text-[#F3EFE6]">
-                                {tier.label}
-                                {tier.dietary && (
-                                  <span className="ml-1.5 text-xs text-[#D6B254]">
-                                    {tier.dietary.join(', ')}
+                      )}
+
+                      {/* Dedicated Layout for Old Favourites */}
+                      {category.id === 'old-favourites' ? (
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                          {/* Traditional Indian Dishes List */}
+                          <div className="lg:col-span-7 bg-[#042E05] border border-[#D6B254]/20 rounded-md p-6 md:p-8 flex flex-col justify-between">
+                            <div>
+                              <p className="text-xs font-medium text-[#D6B254] mb-4">
+                                Traditional Indian Dishes
+                              </p>
+                              <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4">
+                                {category.items.map((dish) => (
+                                  <div
+                                    key={dish.id}
+                                    className="pb-2.5 border-b border-[#D6B254]/15"
+                                  >
+                                    <h4 className="font-display text-xl font-semibold text-[#F3EFE6]">
+                                      {dish.name}
+                                    </h4>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                            <p className="mt-6 text-xs text-[#C2C9BE]">
+                              Choose your favourite dish and your preferred option.
+                            </p>
+                          </div>
+
+                          {/* Your Choice of Meat or Vegetable Pricing Table */}
+                          <div className="lg:col-span-5 bg-[#042E05] border border-[#D6B254]/20 rounded-md p-6 md:p-8">
+                            <p className="text-xs font-medium text-[#D6B254] mb-4">
+                              Your Choice of Meat or Vegetable
+                            </p>
+                            <div className="space-y-3">
+                              {OLD_FAVOURITES_PRICING.map((tier) => (
+                                <div
+                                  key={tier.label}
+                                  className="flex items-baseline justify-between gap-4 pb-2.5 border-b border-[#D6B254]/15 last:border-b-0 last:pb-0"
+                                >
+                                  <span className="text-sm font-medium text-[#F3EFE6]">
+                                    {tier.label}
                                   </span>
-                                )}
-                              </span>
-                              <span className="text-sm font-medium text-[#D6B254] tabular-nums">
-                                {tier.price}
-                              </span>
+                                  <span className="text-sm font-semibold text-[#D6B254] tabular-nums whitespace-nowrap shrink-0">
+                                    {tier.price}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      ) : (
+                        /* Standard Dish Grid (with optional Subgroups) */
+                        <div className="space-y-10">
+                          {subgroups.map((group) => (
+                            <div key={group.title ?? 'default'}>
+                              {group.title && (
+                                <h4 className="text-sm font-medium text-[#D6B254] mb-5 pb-2 border-b border-[#D6B254]/15">
+                                  {group.title}
+                                </h4>
+                              )}
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5">
+                                {group.items.map((item) => (
+                                  <article
+                                    key={item.id}
+                                    className="pb-4 border-b border-[#D6B254]/10 flex flex-col justify-between"
+                                  >
+                                    <div className="flex items-baseline justify-between gap-4">
+                                      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                                        <h5 className="text-base font-medium text-[#F3EFE6]">
+                                          {item.name}
+                                        </h5>
+                                        {item.dietary && item.dietary.length > 0 && (
+                                          <span className="text-xs text-[#D6B254] font-medium">
+                                            {item.dietary.join(' · ')}
+                                          </span>
+                                        )}
+                                      </div>
+                                      {item.price && (
+                                        <span className="text-sm font-medium text-[#D6B254] tabular-nums whitespace-nowrap shrink-0">
+                                          {item.price}
+                                        </span>
+                                      )}
+                                    </div>
+
+                                    {(item.description || item.spiceLevel || item.note) && (
+                                      <div className="mt-1.5 space-y-1.5">
+                                        {item.description && (
+                                          <p className="text-sm text-[#C2C9BE] leading-relaxed">
+                                            {item.description}
+                                          </p>
+                                        )}
+                                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                                          {item.spiceLevel && (
+                                            <SpiceIndicator level={item.spiceLevel} />
+                                          )}
+                                          {item.note && (
+                                            <span className="text-xs text-[#94A190]">
+                                              {item.note}
+                                            </span>
+                                          )}
+                                        </div>
+                                      </div>
+                                    )}
+                                  </article>
+                                ))}
+                              </div>
                             </div>
                           ))}
                         </div>
-                        <p className="mt-4 pt-3 border-t border-[#D6B254]/10 text-xs text-[#C2C9BE]">
-                          Old Favourites: Traditional classics can also be ordered upon request.
-                        </p>
-                      </div>
-                    )}
-
-                    {/* Dish Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5">
-                      {category.items.map((item) => (
-                        <article
-                          key={item.id}
-                          className="pb-4 border-b border-[#D6B254]/10 flex flex-col justify-between"
-                        >
-                          <div className="flex items-baseline justify-between gap-4">
-                            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                              <h4 className="text-base font-medium text-[#F3EFE6]">
-                                {item.name}
-                              </h4>
-                              {item.dietary && item.dietary.length > 0 && (
-                                <span className="text-xs text-[#D6B254] font-medium">
-                                  {item.dietary.join(' · ')}
-                                </span>
-                              )}
-                            </div>
-                            {item.price && (
-                              <span className="text-sm font-medium text-[#D6B254] tabular-nums whitespace-nowrap shrink-0">
-                                {item.price}
-                              </span>
-                            )}
-                          </div>
-
-                          {(item.description || item.spiceLevel || item.note) && (
-                            <div className="mt-1.5 space-y-1.5">
-                              {item.description && (
-                                <p className="text-sm text-[#C2C9BE] leading-relaxed">
-                                  {item.description}
-                                </p>
-                              )}
-                              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                                {item.spiceLevel && <SpiceIndicator level={item.spiceLevel} />}
-                                {item.note && (
-                                  <span className="text-xs text-[#94A190]">{item.note}</span>
-                                )}
-                              </div>
-                            </div>
-                          )}
-                        </article>
-                      ))}
+                      )}
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </>
         ) : (
-          /* Printed Flyers View */
-          <div className="pt-8">
-            <p className="text-sm text-[#C2C9BE] mb-6">
-              Select either page below to view the full-resolution printed takeaway menu.
-            </p>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              {[
-                {
-                  key: 'page1',
-                  src: RESTAURANT_INFO.assets.menuPage1,
-                  title: 'Zaika Menu — Starters, Tandoori, Specialities, Balti, Biryani & Rice',
-                  caption: 'Page 1 · Starters, Mains, Biryani & Rice',
-                },
-                {
-                  key: 'page2',
-                  src: RESTAURANT_INFO.assets.menuPage2,
-                  title: 'Zaika Menu — Sides, Breads, Drinks, Tiffin & Hours',
-                  caption: 'Page 2 · Sides, Breads, Tiffin & Delivery Info',
-                },
-              ].map((flyer) => (
-                <div
-                  key={flyer.key}
-                  className="bg-[#042E05] border border-[#D6B254]/20 rounded-md overflow-hidden"
+          /* PDF Takeaway Menu View */
+          <div className="pt-8 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#042E05] border border-[#D6B254]/20 rounded-md p-5">
+              <div>
+                <h3 className="font-display text-2xl font-semibold text-[#F3EFE6]">
+                  Official Zaika Takeaway Menu (PDF)
+                </h3>
+                <p className="text-xs text-[#C2C9BE] mt-1">
+                  View the latest printed takeaway brochure below or download a copy to keep.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <a
+                  href={RESTAURANT_INFO.assets.menuPdf}
+                  download="Zaika-Indian-Kitchen-Menu.pdf"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium bg-[#D6B254] text-[#012302] rounded-md hover:bg-[#E3C572] transition-colors whitespace-nowrap shrink-0"
                 >
-                  {failedImages[flyer.key] ? (
-                    <div className="aspect-[4/3] flex flex-col items-center justify-center p-8 text-center bg-[#022803]">
-                      <span className="font-display text-2xl text-[#D6B254] mb-2">
-                        Zaika Menu Sheet
-                      </span>
-                      <p className="text-xs text-[#C2C9BE]">{flyer.caption}</p>
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setLightboxImage({ src: flyer.src, title: flyer.title })}
-                      className="group relative w-full block text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6B254]"
-                      aria-label={`Enlarge ${flyer.caption}`}
-                    >
-                      <img
-                        src={flyer.src}
-                        alt={flyer.title}
-                        referrerPolicy="no-referrer"
-                        onError={() => markImageFailed(flyer.key)}
-                        className="w-full h-auto object-cover"
-                      />
-                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#012302]/90 text-[#F3EFE6] border border-[#D6B254]/30 rounded-md group-hover:border-[#D6B254] transition-colors">
-                        <Maximize2 className="w-3.5 h-3.5 text-[#D6B254]" aria-hidden="true" />
-                        <span>Enlarge</span>
-                      </span>
-                    </button>
-                  )}
-                  <div className="px-5 py-3.5 border-t border-[#D6B254]/15 flex items-center justify-between gap-4">
-                    <span className="text-xs text-[#C2C9BE]">{flyer.caption}</span>
-                    {!failedImages[flyer.key] && (
-                      <button
-                        type="button"
-                        onClick={() => setLightboxImage({ src: flyer.src, title: flyer.title })}
-                        className="text-xs font-medium text-[#D6B254] hover:underline whitespace-nowrap shrink-0"
-                      >
-                        View Full Size
-                      </button>
-                    )}
-                  </div>
-                </div>
-              ))}
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Download PDF</span>
+                </a>
+                <a
+                  href={RESTAURANT_INFO.assets.menuPdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-[#F3EFE6] border border-[#D6B254]/30 rounded-md hover:border-[#D6B254] transition-colors whitespace-nowrap shrink-0"
+                >
+                  <span>Open in New Tab</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-[#D6B254]" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            <div className="bg-[#042E05] border border-[#D6B254]/20 rounded-md overflow-hidden">
+              <iframe
+                src={RESTAURANT_INFO.assets.menuPdf}
+                title="Zaika Indian Kitchen Official Takeaway Menu PDF"
+                className="w-full h-[760px] bg-[#012302]"
+              />
             </div>
           </div>
         )}
       </div>
-
-      {/* Lightbox Modal for Printed Flyers */}
-      {lightboxImage && (
-        <div
-          className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 md:p-8"
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightboxImage.title}
-          onClick={() => setLightboxImage(null)}
-        >
-          <div
-            className="relative max-w-6xl w-full max-h-[90vh] flex flex-col bg-[#012302] border border-[#D6B254]/30 rounded-md overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between gap-4 px-5 py-3 border-b border-[#D6B254]/20">
-              <span className="text-xs font-medium text-[#F3EFE6] truncate">
-                {lightboxImage.title}
-              </span>
-              <button
-                type="button"
-                onClick={() => setLightboxImage(null)}
-                aria-label="Close full-size menu"
-                className="p-2 text-[#C2C9BE] hover:text-[#F3EFE6] rounded-md focus-visible:outline-2 focus-visible:outline-[#D6B254]"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="overflow-auto p-3 flex items-center justify-center">
-              <img
-                src={lightboxImage.src}
-                alt={lightboxImage.title}
-                referrerPolicy="no-referrer"
-                className="max-w-full max-h-[78vh] w-auto h-auto object-contain"
-              />
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }
