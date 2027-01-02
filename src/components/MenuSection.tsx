@@ -301,7 +301,7 @@ export function MenuSection() {
                               <p className="text-xs font-medium text-[#D6B254] mb-4">
                                 Traditional Indian Dishes
                               </p>
-                              <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4">
+                              <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-4">
                                 {category.items.map((dish) => (
                                   <div
                                     key={dish.id}

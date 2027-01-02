@@ -346,6 +346,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       { id: 'of-6', name: 'Dopiaza' },
       { id: 'of-7', name: 'Dhansak' },
       { id: 'of-8', name: 'Balti' },
+      { id: 'of-9', name: 'Saag' },
     ],
   },
   {
